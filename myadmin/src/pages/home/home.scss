@@ -1,0 +1,119 @@
+// .home {
+//   display: flex;
+
+//   .homeContainer {
+//     flex: 6;
+
+//     .widgets,
+//     .charts {
+//       display: flex;
+//       padding: 20px;
+//       gap: 20px;
+//     }
+
+//     .charts {
+//       padding: 5px 20px;
+//     }
+
+//     .listContainer {
+//       -webkit-box-shadow: 2px 4px 10px 1px rgba(0, 0, 0, 0.47);
+//       box-shadow: 2px 4px 10px 1px rgba(201, 201, 201, 0.47);
+//       padding: 20px;
+//       margin: 20px;
+
+//       .listTitle {
+//         font-weight: 500;
+//         color: gray;
+//         margin-bottom: 15px;
+//       }
+//     }
+//   }
+// }
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+.home {
+  display: flex;
+  flex-wrap: wrap; // allows items to wrap on smaller screens
+
+  .homeContainer {
+    flex: 6;
+    width: 100%; // ensures full width on small screens
+    box-sizing: border-box;
+
+    .widgets,
+    .charts {
+      display: flex;
+      flex-wrap: wrap; // wrap items if screen is small
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .charts {
+      padding: 5px 20px;
+    }
+
+    .listContainer {
+      -webkit-box-shadow: 2px 4px 10px 1px rgba(0, 0, 0, 0.47);
+      box-shadow: 2px 4px 10px 1px rgba(201, 201, 201, 0.47);
+      padding: 20px;
+      margin: 20px;
+      width: 100%; // full width for responsive
+      overflow-x: auto; // scroll horizontally if content overflows
+      box-sizing: border-box;
+
+      .listTitle {
+        font-weight: 500;
+        color: gray;
+        margin-bottom: 15px;
+      }
+
+      table {
+        width: 100%; // table takes full width
+        border-collapse: collapse;
+
+        th, td {
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap; // prevents cell content from wrapping
+        }
+      }
+    }
+  }
+
+  // Media queries for smaller screens
+  @media (max-width: 1024px) {
+    .homeContainer {
+      flex: 1;
+      padding: 10px;
+
+      .widgets,
+      .charts {
+        flex-direction: column; // stack widgets & charts vertically
+      }
+
+      .listContainer {
+        margin: 10px 0;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .homeContainer {
+      padding: 5px;
+
+      .widgets,
+      .charts {
+        gap: 10px;
+      }
+
+      .listContainer {
+        padding: 10px;
+
+        table {
+          font-size: 12px; // make text smaller for very small screens
+        }
+      }
+    }
+  }
+}
